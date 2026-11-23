@@ -34,3 +34,30 @@
 
 **Siguiente paso**
 - Fase 2: feature engineering (malla mensual, `item_cnt_month` recortado a [0, 20], lags) y pasar el flujo a scripts.
+
+## Sesión 2 (2026-11-22): Proyecto 2, pipeline de ML
+**Decisiones con Fabio**
+- Entrega: **29-nov-2026**, en Word + ZIP como el Proyecto 1. Los `.pkl` y el `.csv` también se suben a GitHub (con excepciones en `.gitignore`). Claude hace el commit y el push.
+- El "Mapper de clase" no aparece en las clases 3 y 4. En la clase 3 (29-oct, min 43:59) el profesor usó `SklearnTransformerWrapper(OrdinalEncoder)` con un diccionario de orden; la clase 4 (05-nov) es de git, scripts y MLflow. Por eso se creó un `Mapper` propio en el paquete.
+- Librerías: scikit-learn 1.9.1 y feature-engine 1.9.4 (las mismas versiones de clase), más LightGBM y XGBoost.
+
+**Hecho**
+- `predict_future_sales/features.py`: historial mensual (objetivo recortado a [0, 20]), malla con ceros, `LagFeatureBuilder` (lags sin fuga de información, con el historial dentro del operador) y `Mapper`.
+- `predict_future_sales/modeling/pipeline.py`: pipeline de 14 pasos (feature-engine + sklearn), `ClippedRegressor` y `rmse`.
+- `config/features.yaml`: lags, listas de variables y mapeos (tienda → ciudad, categoría → grupo).
+- Notebooks 02–05 ejecutados con sus interpretaciones. Los 6 tests de pytest pasan y ruff no marca errores.
+
+**Hallazgos**
+- Correlación del objetivo con su lag: 0.57 (lag 1) → 0.21 (lag 12). Lags elegidos: par y producto [1, 2, 3, 6, 12]; tienda [1, 12]; categoría [1]; tienda-categoría [1, 12].
+- El log(x+1) sobrecorrige los lags de tienda y de categoría, así que esos no se transforman.
+- Validación secuencial (train 12–26 / valid 27–33). Ganador: **XGBoost** (depth 10, lr 0.03, 800 árboles), con RMSE de **0.8127**; el naïve da 1.037 y Ridge 0.932.
+- En el test, la venta media predicha para noviembre es 0.300 (octubre: 0.256).
+
+**Archivos generados**
+- `models/pipeline_fe.pkl` (9.5 MB) y `models/pipeline_completo.pkl` (18 MB).
+- `reports/submission.csv` y `reports/resultados_modelos.csv`.
+
+**Pendientes**
+- Word y ZIP de entrega.
+- Opcional: subir `submission.csv` a Kaggle.
+- Fase siguiente: scripts + MLflow + Docker.

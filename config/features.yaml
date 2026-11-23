@@ -1,0 +1,231 @@
+lags:
+  par:
+  - 1
+  - 2
+  - 3
+  - 6
+  - 12
+  producto:
+  - 1
+  - 2
+  - 3
+  - 6
+  - 12
+  tienda:
+  - 1
+  - 12
+  categoria:
+  - 1
+  tienda_categoria:
+  - 1
+  - 12
+variables:
+  imputar_categoricas:
+  - city
+  - category_group
+  indicador_faltantes:
+  - item_age
+  - pair_age
+  imputar_mediana:
+  - item_price_last
+  imputar_cero:
+  - item_age
+  - pair_age
+  onehot:
+  - category_group
+  frecuencia:
+  - city
+  outliers:
+  - item_price_last
+  log:
+  - cnt_lag_1
+  - cnt_lag_2
+  - cnt_lag_3
+  - cnt_lag_6
+  - cnt_lag_12
+  - item_cnt_lag_1
+  - item_cnt_lag_2
+  - item_cnt_lag_3
+  - item_cnt_lag_6
+  - item_cnt_lag_12
+  - shop_cat_cnt_lag_1
+  - shop_cat_cnt_lag_12
+  yeojohnson:
+  - item_price_last
+  eliminar:
+  - date_block_num
+  - item_id
+  escalar:
+  - cnt_lag_1
+  - cnt_lag_2
+  - cnt_lag_3
+  - cnt_lag_6
+  - cnt_lag_12
+  - item_cnt_lag_1
+  - item_cnt_lag_2
+  - item_cnt_lag_3
+  - item_cnt_lag_6
+  - item_cnt_lag_12
+  - shop_cnt_lag_1
+  - shop_cnt_lag_12
+  - cat_cnt_lag_1
+  - shop_cat_cnt_lag_1
+  - shop_cat_cnt_lag_12
+  - item_price_last
+  - item_age
+  - pair_age
+  - city
+onehot_top_categories: 10
+winsorizer_fold: 3
+split:
+  primer_mes: 12
+  ultimo_mes_train: 26
+  ultimo_mes_valid: 33
+  mes_test: 34
+mappings:
+  tienda_ciudad:
+    0: Якутск
+    1: Якутск
+    2: Адыгея
+    3: Балашиха
+    4: Волжский
+    5: Вологда
+    6: Воронеж
+    7: Воронеж
+    8: Воронеж
+    9: Выездная
+    10: Жуковский
+    11: Жуковский
+    12: Интернет-магазин
+    13: Казань
+    14: Казань
+    15: Калуга
+    16: Коломна
+    17: Красноярск
+    18: Красноярск
+    19: Курск
+    20: Москва
+    21: Москва
+    22: Москва
+    23: Москва
+    24: Москва
+    25: Москва
+    26: Москва
+    27: Москва
+    28: Москва
+    29: Москва
+    30: Москва
+    31: Москва
+    32: Москва
+    33: Мытищи
+    34: Н.Новгород
+    35: Н.Новгород
+    36: Новосибирск
+    37: Новосибирск
+    38: Омск
+    39: РостовНаДону
+    40: РостовНаДону
+    41: РостовНаДону
+    42: СПб
+    43: СПб
+    44: Самара
+    45: Самара
+    46: Сергиев
+    47: Сургут
+    48: Томск
+    49: Тюмень
+    50: Тюмень
+    51: Тюмень
+    52: Уфа
+    53: Уфа
+    54: Химки
+    55: Цифровой
+    56: Чехов
+    57: Якутск
+    58: Якутск
+    59: Ярославль
+  categoria_grupo:
+    0: PC
+    1: Accesorios
+    2: Accesorios
+    3: Accesorios
+    4: Accesorios
+    5: Accesorios
+    6: Accesorios
+    7: Accesorios
+    8: Boletos
+    9: Envío
+    10: Consolas
+    11: Consolas
+    12: Consolas
+    13: Consolas
+    14: Consolas
+    15: Consolas
+    16: Consolas
+    17: Consolas
+    18: Juegos consola
+    19: Juegos consola
+    20: Juegos consola
+    21: Juegos consola
+    22: Juegos consola
+    23: Juegos consola
+    24: Juegos consola
+    25: Juegos consola
+    26: Juegos móviles
+    27: Juegos PC
+    28: Juegos PC
+    29: Juegos PC
+    30: Juegos PC
+    31: Juegos PC
+    32: Tarjetas de pago
+    33: Tarjetas de pago
+    34: Tarjetas de pago
+    35: Tarjetas de pago
+    36: Tarjetas de pago
+    37: Cine
+    38: Cine
+    39: Cine
+    40: Cine
+    41: Cine
+    42: Libros
+    43: Libros
+    44: Libros
+    45: Libros
+    46: Libros
+    47: Libros
+    48: Libros
+    49: Libros
+    50: Libros
+    51: Libros
+    52: Libros
+    53: Libros
+    54: Libros
+    55: Música
+    56: Música
+    57: Música
+    58: Música
+    59: Música
+    60: Música
+    61: Regalos
+    62: Regalos
+    63: Regalos
+    64: Regalos
+    65: Regalos
+    66: Regalos
+    67: Regalos
+    68: Regalos
+    69: Regalos
+    70: Regalos
+    71: Regalos
+    72: Regalos
+    73: Programas
+    74: Programas
+    75: Programas
+    76: Programas
+    77: Programas
+    78: Programas
+    79: Servicio
+    80: Servicio
+    81: Medios vírgenes
+    82: Medios vírgenes
+    83: Baterías

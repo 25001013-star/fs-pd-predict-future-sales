@@ -6,6 +6,11 @@
 *.zip
 *.parquet
 *.pkl
+# Entregables del Proyecto 2 que sí se versionan
+!/models/pipeline_fe.pkl
+!/models/pipeline_completo.pkl
+!/reports/submission.csv
+!/reports/resultados_modelos.csv
 
 # Mac OS-specific storage files
 .DS_Store

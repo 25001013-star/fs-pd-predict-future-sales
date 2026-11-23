@@ -21,6 +21,11 @@ dependencies:
   - nbconvert
   - ruff
   - pytest
+  - joblib
+  - pyyaml
   - pip:
     - python-dotenv
+    - feature-engine
+    - lightgbm
+    - xgboost
     - -e .
