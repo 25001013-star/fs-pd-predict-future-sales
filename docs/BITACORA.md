@@ -61,3 +61,21 @@
 - Word y ZIP de entrega.
 - Opcional: subir `submission.csv` a Kaggle.
 - Fase siguiente: scripts + MLflow + Docker.
+
+## Sesión 3 (2026-12-09): Proyecto 3, API y web app
+
+- `predict_future_sales/export_product.py` exporta tres cosas:
+  - `pipeline_api.pkl`: el pipeline completo sin `crear_lags`, con un assert de que predice igual.
+  - `metadata.json` y `ejemplo_entrada.json` para el API.
+  - Los parquet agregados para la web app.
+- **API** (`../predict_future_sales_api`):
+  - FastAPI con `/health`, `/predict_one_row` y `/predict_multiple_rows` (1–1000 filas).
+  - Responde 422 en español y 500 si la predicción no es finita; registra en `logs/api.log`.
+  - Los lags que llegan nulos se imputan con 0, porque el LogCp falla con NaN.
+  - Se copiaron `Mapper` y `ClippedRegressor` dentro del API para poder cargar el pkl.
+- **Web app** (`../predict_future_sales_webapp`):
+  - Streamlit por capas (core / services / components / views).
+  - Dashboard sin API: filtros, KPIs y 5 gráficas.
+  - Predicción de uno y de varios pares, con modales y reglas de coherencia.
+  - `calcular_variables` replica `LagFeatureBuilder`; coincide en 200/200 filas.
+- Par por defecto en la demo: tienda 31, producto 3928 (predice ≈ 3). El 31/5822 llega al tope de 20.
